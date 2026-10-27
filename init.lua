@@ -136,8 +136,16 @@ require('treesitter-context').setup({
 -- }}}
 
 -- LSP {{{
--- editsNearCursor = false to prevent completion clobbering "->" for non-trivial pointers
-vim.lsp.config('clangd', { capabilities = { textDocument = { completion = { editsNearCursor = false } } } })
+vim.lsp.config('clangd', {
+  cmd = { 'clangd', '--completion-style=detailed', '--header-insertion=never' },
+  capabilities = {
+    textDocument = {
+      completion = {
+        editsNearCursor = true, -- prevent completion clobbering "->" for non-trivial pointers
+      },
+    }
+  }
+})
 vim.lsp.enable('clangd')
 
 -- Allow lua_ls to resolve vim module
