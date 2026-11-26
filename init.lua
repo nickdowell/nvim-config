@@ -119,6 +119,8 @@ vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagn
 
 require('nvim-treesitter').install({ 'cmake', 'cpp', 'json', 'lua', 'make', 'markdown', 'objc', 'python' })
 
+vim.treesitter.language.register('objc', 'objcpp')
+
 vim.api.nvim_create_autocmd('FileType', {
   callback = function(ev)
     if pcall(vim.treesitter.start) then
