@@ -55,7 +55,7 @@ vim.o.confirm = true
 
 vim.o.completeopt = 'menuone,popup' -- menuone fixes clangd completion snippet insertion
 vim.o.pumborder = 'rounded'
-vim.o.winborder = 'rounded'
+-- vim.o.winborder = 'rounded' -- this breaks the LSP signature help window
 
 -- TODO: learn how to use folding productively
 vim.o.foldlevel = 99
@@ -68,7 +68,6 @@ vim.o.foldtext = ''
 
 vim.o.signcolumn = 'yes'
 vim.o.swapfile = false
-vim.o.winborder = 'rounded'
 
 -- Configure how new splits should be opened
 -- vim.o.splitright = true
@@ -171,7 +170,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
       vim.keymap.set('i', '<C-Space>', vim.lsp.completion.get)
       vim.keymap.set('i', '<C-l>', vim.lsp.completion.get)
       -- Manual completion, works nicely without noselect
-      vim.lsp.completion.enable(true, client.id, ev.buf)
+      -- vim.lsp.completion.enable(true, client.id, ev.buf)
       --
       -- neovim 0.12 autocomplete [ins-autocompletion]
       -- Seems to have some issues with async nature of LSP results; 'autocompletedelay' and
@@ -184,10 +183,18 @@ vim.api.nvim_create_autocmd('LspAttach', {
       --
       -- LSP-driven auto-completion [lsp-completion]
       -- FIXME: why is this breaking i_CTRL-N e.g. when entering string literals?
-      -- local chars = {}; for i = 32, 126 do table.insert(chars, string.char(i)) end
-      -- client.server_capabilities.completionProvider.triggerCharacters = chars
-      -- vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
-      -- vim.bo.completeopt = 'menu,popup,noselect'
+      local chars = {}; for i = 32, 126 do table.insert(chars, string.char(i)) end
+      client.server_capabilities.completionProvider.triggerCharacters = chars
+      vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
+      vim.bo.completeopt = 'menuone,popup,noinsert'
+      vim.keymap.set("i", "<Tab>", function()
+        if vim.fn.pumvisible() == 1 then
+          return "<C-y>"
+        elseif vim.snippet.active({ direction = 1 }) then
+          return "<Cmd>lua vim.snippet.jump(1)<CR>"
+        end
+        return "<Tab>"
+      end, { buffer = ev.buf, expr = true })
     end
     if client.server_capabilities.documentFormattingProvider then
       vim.keymap.set('n', '<leader>gq', vim.lsp.buf.format, { desc = 'Format document' })
