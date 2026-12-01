@@ -142,7 +142,7 @@ vim.lsp.config('clangd', {
   capabilities = {
     textDocument = {
       completion = {
-        editsNearCursor = true, -- prevent completion clobbering "->" for non-trivial pointers
+        editsNearCursor = false, -- prevent completion clobbering "->" for non-trivial pointers
       },
     }
   }
