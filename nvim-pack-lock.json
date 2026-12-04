@@ -12,9 +12,9 @@
       "rev": "5be654f2232c10ddcad19c1607a67b6b4b78fc29",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
-    "gruvbox": {
-      "rev": "ef8864bb42bf244f0295d1c5a403b27e3d139695",
-      "src": "https://github.com/morhetz/gruvbox"
+    "gruvbox.nvim": {
+      "rev": "48262cda6a8a921b159c8ec3e21b48ccd870b7b2",
+      "src": "https://github.com/ellisonleao/gruvbox.nvim"
     },
     "monokai-pro-vim": {
       "rev": "130e87e68e23167e8216eed72d883c35844bd3e4",

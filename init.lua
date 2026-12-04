@@ -12,7 +12,7 @@ vim.pack.add({
   -- colorschemes
   'https://github.com/dchinmay2/alabaster.nvim',
   'https://github.com/folke/tokyonight.nvim',
-  'https://github.com/morhetz/gruvbox',
+  'https://github.com/ellisonleao/gruvbox.nvim',
   'https://github.com/vague-theme/vague.nvim',
   'https://github.com/vinitkumar/monokai-pro-vim',
 })
