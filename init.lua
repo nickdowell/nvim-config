@@ -1,7 +1,6 @@
 -- Plug-ins {{{
 vim.pack.add({
   'https://github.com/folke/which-key.nvim',
-  'https://github.com/kotarac/vim-vinegar',
   'https://github.com/lewis6991/gitsigns.nvim',
   'https://github.com/neovim/nvim-lspconfig',
   'https://github.com/nvim-lua/plenary.nvim',
@@ -333,6 +332,7 @@ vim.keymap.set({ 'n', 'v', 'x' }, '<leader>y', '"+y')
 vim.keymap.set('n', '<leader>Y', '"+Y')
 vim.keymap.set('n', '<leader>p', '"+p')
 
+vim.keymap.set('n', '-', '<Plug>(nvim-dir-up)')
 
 -- }}}
 

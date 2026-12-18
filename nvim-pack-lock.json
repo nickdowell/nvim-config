@@ -48,10 +48,6 @@
       "rev": "f9060fdaf7b20f68575d6f8214da6f1cf0c72825",
       "src": "https://github.com/vague-theme/vague.nvim"
     },
-    "vim-vinegar": {
-      "rev": "0b1dbe269772e06367c4b4556dfbbd488ba4ebe5",
-      "src": "https://github.com/kotarac/vim-vinegar"
-    },
     "which-key.nvim": {
       "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",
       "src": "https://github.com/folke/which-key.nvim"
